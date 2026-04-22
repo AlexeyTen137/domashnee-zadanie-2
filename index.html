@@ -3,15 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Два пончика и чашка кофе — концепт лендинга авторской кофейни</title>
-  <meta name="description" content="Портфельный концепт лендинга авторской кофейни на Чистых прудах: тёплая айдентика, выразительная типографика и спокойный editorial UX." />
-  <meta name="theme-color" content="#2b1a0e" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Два пончика и чашка кофе" />
-  <meta property="og:description" content="Концепт лендинга кофейни с атмосферной айдентикой, меню-карточками и мягким UX без лишней коммерческой агрессии." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
-  <meta property="og:image:alt" content="Чашка кофе и пончик на тёплой деревянной поверхности" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232b1a0e'/%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23e8cda8' stroke-width='5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%232b1a0e'/%3E%3Cpath d='M37 20h8c6 0 10 4 10 10s-4 10-10 10h-2' fill='none' stroke='%23c9a96e' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M14 42h36' stroke='%23c9a96e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>ПОНЧИК и чашка кофе</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
@@ -19,7 +11,6 @@
     /* ── RESET & BASE ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
-    [hidden] { display: none !important; }
 
     :root {
       --espresso:   #2b1a0e;
@@ -51,14 +42,6 @@
       overflow-x: hidden;
     }
 
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 3px;
-    }
-
     /* ── SCROLLBAR ── */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--cream); }
@@ -82,7 +65,7 @@
 
     .nav-logo {
       font-family: var(--font-display);
-      font-size: 1rem;
+      font-size: 1.2rem;
       font-weight: 700;
       font-style: italic;
       color: var(--gold);
@@ -221,36 +204,6 @@
       opacity: 0.85;
       margin: 1.6rem 0 2.8rem;
       animation: fadeUp 0.9s 0.4s both;
-    }
-
-    .hero-meta {
-      max-width: 720px;
-      margin: 1.4rem auto 0;
-      color: rgba(232, 205, 168, 0.82);
-      font-size: 1rem;
-      line-height: 1.55;
-      animation: fadeUp 0.9s 0.62s both;
-    }
-
-    .hero-facts {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.8rem;
-      list-style: none;
-      margin-top: 1.5rem;
-      animation: fadeUp 0.9s 0.72s both;
-    }
-    .hero-facts li {
-      border: 1px solid rgba(201, 169, 110, 0.22);
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 999px;
-      padding: 0.45rem 0.85rem;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--oat);
     }
 
     .hero-cta {
@@ -442,7 +395,7 @@
       background: var(--cream);
       border: 1px solid rgba(160,82,45,0.15);
       transition: transform var(--transition), box-shadow var(--transition);
-      cursor: default;
+      cursor: pointer;
     }
     .menu-card:hover {
       transform: translateY(-8px) scale(1.01);
@@ -458,79 +411,14 @@
     .card-img {
       width: 100%; height: 100%;
       display: flex; align-items: center; justify-content: center;
-      position: relative;
-      overflow: hidden;
       transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .card-img::after {
-      content: '';
-      position: absolute;
-      inset: 18px;
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 18px;
-      pointer-events: none;
+      font-size: 5rem;
     }
     /* unique gradient backgrounds per card */
     .card-img.espresso { background: radial-gradient(ellipse at 40% 40%, #5a3020, #1e0f08); }
     .card-img.latte    { background: radial-gradient(ellipse at 60% 40%, #c8956c, #7a3e28); }
     .card-img.matcha   { background: radial-gradient(ellipse at 50% 50%, #7a9a6a, #3d5c35); }
     .card-img.donut    { background: radial-gradient(ellipse at 50% 40%, #e8c88a, #c47830); }
-
-    .card-illustration {
-      width: 72%;
-      max-width: 190px;
-      z-index: 1;
-      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.22));
-    }
-
-    .card-copy {
-      position: relative;
-      z-index: 1;
-      width: min(78%, 220px);
-      color: rgba(255,255,255,0.92);
-      text-align: left;
-    }
-    .card-copy strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 2rem;
-      line-height: 0.95;
-      margin: 0.35rem 0;
-      color: var(--ivory);
-    }
-    .card-copy span,
-    .card-copy em {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-    .card-copy em {
-      font-style: normal;
-      color: rgba(245, 239, 230, 0.72);
-      line-height: 1.5;
-    }
-
-    .card-orbit {
-      position: absolute;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.22);
-      pointer-events: none;
-    }
-    .card-orbit.a {
-      width: 124px;
-      height: 124px;
-      top: 34px;
-      right: 28px;
-    }
-    .card-orbit.b {
-      width: 86px;
-      height: 86px;
-      bottom: 26px;
-      left: 26px;
-      opacity: 0.6;
-    }
 
     .card-tag {
       position: absolute;
@@ -585,14 +473,6 @@
       transition: background var(--transition), transform var(--transition);
     }
     .card-btn:hover { background: var(--caramel); color: var(--ivory); transform: scale(1.04); }
-    .card-detail {
-      margin-top: 1rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid rgba(160,82,45,0.18);
-      color: var(--mahogany);
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
 
     /* ── CONTACT ── */
     #contact {
@@ -640,24 +520,6 @@
       font-weight: 300;
       line-height: 1.8;
     }
-    .contact-link {
-      color: var(--ivory);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(201,169,110,0.3);
-      transition: color var(--transition), border-color var(--transition);
-    }
-    .contact-link:hover {
-      color: var(--gold);
-      border-color: var(--gold);
-    }
-    .info-note {
-      margin-top: 0.65rem;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(232,205,168,0.56);
-    }
 
     .hours-row {
       display: flex;
@@ -676,12 +538,7 @@
       font-size: 1.6rem;
       font-weight: 700;
       color: var(--ivory);
-      margin-bottom: 0.8rem;
-    }
-    .form-note {
-      color: rgba(232,205,168,0.8);
       margin-bottom: 1.5rem;
-      max-width: 34rem;
     }
 
     .form-group { margin-bottom: 1.2rem; }
@@ -736,12 +593,6 @@
       color: var(--gold);
       transform: translateY(-2px);
     }
-    .form-status {
-      margin-top: 0.9rem;
-      min-height: 1.5rem;
-      color: var(--gold);
-      font-size: 0.95rem;
-    }
 
     /* ── FOOTER ── */
     footer {
@@ -794,9 +645,6 @@
       .contact-grid { grid-template-columns: 1fr; }
 
       #about::before { font-size: 12rem; top: 0; right: 0.5rem; }
-      .nav-logo { font-size: 0.84rem; }
-      .hero-facts { gap: 0.55rem; }
-      .hero-facts li { width: 100%; max-width: 320px; }
     }
 
     /* ── SCROLL REVEAL (JS handled) ── */
@@ -817,9 +665,9 @@
 <body>
 
   <!-- NAV -->
-  <nav aria-label="Основная навигация">
-    <a class="nav-logo" href="#hero">&#9749;&nbsp;<span>Два пончика</span>&nbsp;и чашка кофе</a>
-    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="navLinks">
+  <nav>
+    <a class="nav-logo" href="#hero">&#9749;&nbsp;<span>Два пончика</span>&nbsp;&amp; кофе</a>
+    <button class="burger" id="burger" aria-label="Меню">
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
@@ -829,7 +677,6 @@
     </ul>
   </nav>
 
-  <main>
   <!-- HERO -->
   <section id="hero">
     <div class="steam-ring"></div>
@@ -837,30 +684,20 @@
     <div class="steam-ring"></div>
     <div class="steam-ring"></div>
     <div class="hero-content">
-      <p class="hero-eyebrow">☕ Концепт лендинга кофейни · Москва</p>
+      <p class="hero-eyebrow">☕ Авторская кофейня · Москва</p>
       <h1 class="hero-title">
         Два пончика
         <em>и чашка кофе</em>
       </h1>
       <p class="hero-subtitle">
-        Портфельная страница о кофейне на Чистых прудах — с тёплой айдентикой,
-        авторскими напитками и тихим editorial UX вместо шаблонной коммерции.
+        Где каждое утро начинается с тепла, аромата и маленького счастья.
       </p>
       <a href="#menu" class="hero-cta">
         Смотреть меню
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
       </a>
-      <p class="hero-meta">
-        Здесь важно не продать любой ценой, а показать тон бренда, ритм интерфейса
-        и то, как учебный кейс может выглядеть собранно и правдоподобно.
-      </p>
-      <ul class="hero-facts" aria-label="Ключевые особенности концепта">
-        <li>Портфельный кейс</li>
-        <li>Аккуратный SEO-слой</li>
-        <li>Честные demo-сценарии</li>
-      </ul>
     </div>
     <div class="hero-scroll-hint">
       <span>Листай</span>
@@ -903,7 +740,7 @@
       <div class="about-visual reveal">
         <div class="cup-art">
           <!-- SVG кофейная чашка -->
-          <svg class="cup-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <svg class="cup-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
             <!-- steam -->
             <path d="M70 40 Q65 25 70 12 Q75 0 70 -10" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" stroke-linecap="round" fill="none">
               <animate attributeName="d" values="M70 40 Q65 25 70 12 Q75 0 70 -10;M70 40 Q76 22 70 10 Q64 -2 70 -10;M70 40 Q65 25 70 12 Q75 0 70 -10" dur="3s" repeatCount="indefinite"/>
@@ -938,25 +775,15 @@
   <!-- MENU -->
   <section id="menu">
     <div class="menu-header">
-      <p class="section-label reveal">— Меню концепта</p>
-      <h2 class="section-title reveal">Напитки и <em>дуэты</em></h2>
+      <p class="section-label reveal">— Фирменные напитки</p>
+      <h2 class="section-title reveal">Наши <em>шедевры</em></h2>
       <div class="divider reveal"></div>
     </div>
     <div class="menu-grid">
 
-      <article class="menu-card reveal">
+      <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <div class="card-img espresso" aria-hidden="true">
-            <svg class="card-illustration" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="120" cy="122" rx="82" ry="16" fill="rgba(255,255,255,0.14)"/>
-              <path d="M63 58h96c0 34-12 58-48 58s-48-24-48-58Z" fill="rgba(255,255,255,0.16)"/>
-              <ellipse cx="111" cy="58" rx="48" ry="10" fill="rgba(255,255,255,0.24)"/>
-              <ellipse cx="111" cy="58" rx="42" ry="7" fill="rgba(43,26,14,0.84)"/>
-              <path d="M161 71h14c12 0 20 8 20 21 0 12-8 21-20 21h-5" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="8" stroke-linecap="round"/>
-              <path d="M96 30c-5-10 1-18 1-18" stroke="rgba(245,239,230,0.55)" stroke-width="4" stroke-linecap="round" fill="none"/>
-              <path d="M121 24c-5-10 1-18 1-18" stroke="rgba(245,239,230,0.7)" stroke-width="4" stroke-linecap="round" fill="none"/>
-            </svg>
-          </div>
+          <div class="card-img espresso">☕</div>
           <span class="card-tag">Хит</span>
         </div>
         <div class="card-body">
@@ -964,23 +791,14 @@
           <p class="card-desc">Двойной эспрессо из эфиопской Иргачеффе с нотами черники и тёмного шоколада. Плотный, глубокий, честный.</p>
           <div class="card-footer">
             <span class="card-price">220 ₽</span>
-            <button class="card-btn" type="button" aria-expanded="false" aria-controls="detail-espresso">Подробнее</button>
+            <button class="card-btn">Заказать</button>
           </div>
-          <p class="card-detail" id="detail-espresso" hidden>В этой версии карточка раскрывает характер напитка: происхождение зерна, объём и вкусовую подачу без сценария псевдозаказа.</p>
         </div>
-      </article>
+      </div>
 
-      <article class="menu-card reveal">
+      <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <div class="card-img latte" aria-hidden="true">
-            <div class="card-orbit a"></div>
-            <div class="card-orbit b"></div>
-            <div class="card-copy">
-              <span>house pour</span>
-              <strong>LATTE</strong>
-              <em>salted caramel<br/>oat foam / soft finish</em>
-            </div>
-          </div>
+          <div class="card-img latte">🥛</div>
           <span class="card-tag">Авторский</span>
         </div>
         <div class="card-body">
@@ -988,23 +806,14 @@
           <p class="card-desc">Латте с домашней карамелью из топлёного масла, обжаренными орехами и тончайшей пенкой из овсяного молока.</p>
           <div class="card-footer">
             <span class="card-price">310 ₽</span>
-            <button class="card-btn" type="button" aria-expanded="false" aria-controls="detail-latte">Подробнее</button>
+            <button class="card-btn">Заказать</button>
           </div>
-          <p class="card-detail" id="detail-latte" hidden>Здесь можно показать объём, тип молока и подсказку по подаче. Интерфейс честно раскрывает детали, а не изображает корзину.</p>
         </div>
-      </article>
+      </div>
 
-      <article class="menu-card reveal">
+      <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <div class="card-img matcha" aria-hidden="true">
-            <div class="card-orbit a"></div>
-            <div class="card-orbit b"></div>
-            <div class="card-copy">
-              <span>ceremonial</span>
-              <strong>MATCHA</strong>
-              <em>cardamom / coconut milk<br/>bright &amp; herbal</em>
-            </div>
-          </div>
+          <div class="card-img matcha">🍵</div>
           <span class="card-tag">Новинка</span>
         </div>
         <div class="card-body">
@@ -1012,26 +821,14 @@
           <p class="card-desc">Церемониальная матча первого урожая с пряным кардамоном и кокосовым молоком. Зелёный дзен в чашке.</p>
           <div class="card-footer">
             <span class="card-price">290 ₽</span>
-            <button class="card-btn" type="button" aria-expanded="false" aria-controls="detail-matcha">Подробнее</button>
+            <button class="card-btn">Заказать</button>
           </div>
-          <p class="card-detail" id="detail-matcha" hidden>Подробности можно раскрывать по запросу: интенсивность вкуса, сезонность и настроение напитка в рамках учебного сторителлинга.</p>
         </div>
-      </article>
+      </div>
 
-      <article class="menu-card reveal">
+      <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <div class="card-img donut" aria-hidden="true">
-            <svg class="card-illustration" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="120" cy="128" rx="78" ry="14" fill="rgba(255,255,255,0.14)"/>
-              <circle cx="88" cy="76" r="40" fill="#f1cf96"/>
-              <circle cx="88" cy="76" r="17" fill="rgba(201,120,48,0.9)"/>
-              <path d="M56 73c8-16 22-25 38-25 16 0 32 8 40 25-4 7-12 12-22 15-22 7-46 3-56-15Z" fill="#6b3a2a" opacity="0.72"/>
-              <rect x="128" y="56" width="46" height="34" rx="10" fill="rgba(255,255,255,0.16)"/>
-              <ellipse cx="151" cy="56" rx="23" ry="6" fill="rgba(255,255,255,0.24)"/>
-              <ellipse cx="151" cy="56" rx="19" ry="4" fill="rgba(43,26,14,0.84)"/>
-              <path d="M174 67h9c8 0 14 6 14 15 0 9-6 15-14 15h-3" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="6" stroke-linecap="round"/>
-            </svg>
-          </div>
+          <div class="card-img donut">🍩</div>
           <span class="card-tag">Легенда</span>
         </div>
         <div class="card-body">
@@ -1039,11 +836,10 @@
           <p class="card-desc">Наш фирменный дуэт — воздушный пончик с глазурью из горького шоколада и двойной эспрессо. Синергия вкуса.</p>
           <div class="card-footer">
             <span class="card-price">380 ₽</span>
-            <button class="card-btn" type="button" aria-expanded="false" aria-controls="detail-duo">Подробнее</button>
+            <button class="card-btn">Заказать</button>
           </div>
-          <p class="card-detail" id="detail-duo" hidden>Для дуэта логично раскрывать сразу две сущности: фактуру глазури, интенсивность обжарки и причину, почему сет собран именно так.</p>
         </div>
-      </article>
+      </div>
 
     </div>
   </section>
@@ -1067,26 +863,24 @@
 
         <div class="info-block reveal">
           <h4>⏰ Часы работы</h4>
-          <div class="hours-row"><span class="day">Пн — Пт</span><span class="time"><time datetime="07:30">07:30</time> — <time datetime="22:00">22:00</time></span></div>
-          <div class="hours-row"><span class="day">Суббота</span><span class="time"><time datetime="08:00">08:00</time> — <time datetime="23:00">23:00</time></span></div>
-          <div class="hours-row"><span class="day">Воскресенье</span><span class="time"><time datetime="09:00">09:00</time> — <time datetime="21:00">21:00</time></span></div>
+          <div class="hours-row"><span class="day">Пн — Пт</span><span class="time">07:30 — 22:00</span></div>
+          <div class="hours-row"><span class="day">Суббота</span><span class="time">08:00 — 23:00</span></div>
+          <div class="hours-row"><span class="day">Воскресенье</span><span class="time">09:00 — 21:00</span></div>
         </div>
 
         <div class="info-block reveal">
           <h4>📞 Связь</h4>
           <p>
-            <a class="contact-link" href="tel:+74951234567">+7 (495) 123-45-67</a><br/>
-            <a class="contact-link" href="mailto:hello@dvaponchika.ru">hello@dvaponchika.ru</a><br/>
-            <a class="contact-link" href="https://t.me/dvaponchika" target="_blank" rel="noreferrer noopener">@dvaponchika</a> — Telegram
+            +7 (495) 123-45-67<br/>
+            hello@dvaporchika.ru<br/>
+            @dvaporchika — Telegram &amp; Instagram
           </p>
-          <p class="info-note">Контакты показаны как часть учебного кейса «Два пончика и чашка кофе».</p>
         </div>
       </div>
 
       <div class="contact-form reveal">
-        <h3>Связаться по проекту</h3>
-        <p class="form-note">Демо-форма показывает тон общения и состояние интерфейса. Данные не отправляются — вместо этого показывается честное подтверждение.</p>
-        <form id="conceptForm">
+        <h3>Напишите нам</h3>
+        <form onsubmit="handleSubmit(event)">
           <div class="form-group">
             <label for="name">Ваше имя</label>
             <input type="text" id="name" placeholder="Как вас зовут?" required />
@@ -1096,56 +890,34 @@
             <input type="email" id="email" placeholder="example@mail.ru" required />
           </div>
           <div class="form-group">
-            <label for="message">Что обсудим</label>
-            <textarea id="message" placeholder="Например: структура hero, карточки меню или тон бренда." required></textarea>
+            <label for="message">Сообщение</label>
+            <textarea id="message" placeholder="Есть вопрос или предложение? Пишите!" required></textarea>
           </div>
-          <button type="submit" class="form-submit">Показать demo-ответ ↗</button>
-          <p class="form-status" id="formStatus" aria-live="polite"></p>
+          <button type="submit" class="form-submit">Отправить сообщение ↗</button>
         </form>
       </div>
     </div>
   </section>
-  </main>
 
   <!-- FOOTER -->
   <footer>
     <span class="foot-brand">☕ Два пончика и чашка кофе</span>
-    <span class="foot-copy">Портфельный концепт · Москва · Сделано с любовью</span>
+    <span class="foot-copy">© 2024 · Москва · Сделано с любовью</span>
   </footer>
 
   <script>
     // ── BURGER ──
-    const nav = document.querySelector('nav');
     const burger = document.getElementById('burger');
     const navLinks = document.getElementById('navLinks');
-    const toggleMenu = (forceState) => {
-      const nextState = typeof forceState === 'boolean'
-        ? forceState
-        : !navLinks.classList.contains('open');
-
-      burger.classList.toggle('open', nextState);
-      navLinks.classList.toggle('open', nextState);
-      burger.setAttribute('aria-expanded', String(nextState));
-    };
-
-    burger.addEventListener('click', (event) => {
-      event.stopPropagation();
-      toggleMenu();
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      navLinks.classList.toggle('open');
     });
     navLinks.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => {
-        toggleMenu(false);
+        burger.classList.remove('open');
+        navLinks.classList.remove('open');
       });
-    });
-    document.addEventListener('click', (event) => {
-      if (!nav.contains(event.target)) {
-        toggleMenu(false);
-      }
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        toggleMenu(false);
-      }
     });
 
     // ── SCROLL REVEAL ──
@@ -1160,38 +932,31 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach(el => observer.observe(el));
 
-    // ── MENU DETAILS ──
-    document.querySelectorAll('.card-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const detail = document.getElementById(btn.getAttribute('aria-controls'));
-        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!isExpanded));
-        btn.textContent = isExpanded ? 'Подробнее' : 'Скрыть';
-        detail.hidden = isExpanded;
-      });
-    });
-
     // ── FORM ──
-    const conceptForm = document.getElementById('conceptForm');
-    const formStatus = document.getElementById('formStatus');
-
-    conceptForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const btn = conceptForm.querySelector('.form-submit');
-      btn.textContent = '✓ Demo-ответ показан';
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = '✓ Отправлено!';
       btn.style.background = 'rgba(201,169,110,0.2)';
       btn.style.color = 'var(--gold)';
-      formStatus.textContent = 'Это демонстрационное подтверждение: в боевой версии сюда подключают почту, Telegram или CRM, а здесь мы показываем только состояние интерфейса.';
-
+      btn.disabled = true;
       setTimeout(() => {
-        btn.textContent = 'Показать demo-ответ ↗';
+        btn.textContent = 'Отправить сообщение ↗';
         btn.style.background = '';
         btn.style.color = '';
-        formStatus.textContent = '';
-        conceptForm.reset();
-      }, 3200);
+        btn.disabled = false;
+        e.target.reset();
+      }, 3000);
+    }
+
+    // ── ORDER BUTTON RIPPLE ──
+    document.querySelectorAll('.card-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        this.textContent = '✓ Добавлено';
+        setTimeout(() => this.textContent = 'Заказать', 1800);
+      });
     });
   </script>
 </body>
 </html>
+P
